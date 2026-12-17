@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Theme tokens. Chart colours are the validated dataviz slots (blue = distance,
+   orange = cost) with their own dark-mode steps. */
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f6f7fb;
+  --border: #e3e6ee;
+  --text: #191919;
+  --text-2: #666666;
+  --grid: #e8eaf0;
+  --accent: #257de0;
+  --accent-ink: #ffffff;
+  --series-distance: #257de0;
+  --series-cost: #f47230;
+  --good: #0b7a3b;
+  --bad: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f13;
+    --surface: #191919;
+    --surface-2: #212225;
+    --border: #2d2f35;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #2a2b2f;
+    --accent: #338ced;
+    --series-distance: #338ced;
+    --series-cost: #e76624;
+    --good: #5ccf8a;
+    --bad: #ff8a80;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- journey scene */
+
+@keyframes scene-in {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes road-dash {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}
+@keyframes far-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-800px); }
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-220px); }
+  to { transform: translateX(1020px); }
+}
+@keyframes bike-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6px); }
+}
+@keyframes wheel-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes speed-line {
+  0% { transform: translateX(14px); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateX(-26px); opacity: 0; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.scene-layer { animation: scene-in 0.9s ease-out both; }
+.road-dashes { animation: road-dash 0.55s linear infinite; }
+.far-hills { animation: far-drift 90s linear infinite; }
+.cloud { animation: cloud-drift linear infinite; }
+.bike { animation: bike-bob 0.45s ease-in-out infinite; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: wheel-spin 0.5s linear infinite; }
+.speed-line { animation: speed-line 0.7s ease-out infinite; }
+.star { animation: twinkle 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-layer, .road-dashes, .far-hills, .cloud, .bike, .wheel, .speed-line, .star {
+    animation: none !important;
+  }
+  .speed-line { opacity: 0.5; }
+}
+
+/* Slim scrollbars for the milestone strip */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+/* Tabular figures only where numbers line up in columns */
+.tnum { font-variant-numeric: tabular-nums; }

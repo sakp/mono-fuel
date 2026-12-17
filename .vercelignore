@@ -1,0 +1,9 @@
+# Files `vercel deploy` must never upload. Secrets live in Vercel's environment
+# variables, not in the source archive.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.vercel
+*.tsbuildinfo
